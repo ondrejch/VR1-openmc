@@ -37,7 +37,7 @@ core_designs: dict[str, list[list[str]]] = {
     ['w','w','w','w','w','w','w','w'],
     ['v56','w','w','v56','w','w','w','w']],
     # 2026 loading (CZ_VR1/2026/vr1_core/C1-B configuration.png), rows 8..1, columns A..H.
-    # Rods (all inserted here): R1 E6, B3 D5, E1 F5, B2 E4, B1 D3, R2 E2. M1-M4 chambers at A6, H6, A2, H2
+    # Rods (all inserted here): R1 E6, B3 D5, E1 F5, B2 E4, B1 D3, R2 E2. chambers M1 A2, M2 A6, M3 H6, M4 H2
     # as empty 56 mm channels; E7 and G4 are 32 mm channels, built as 30 mm (nearest available size).
     # Not modeled: bubble devices (E5, E3), rod damper T (H3), neutron source.
     'C1-B-2026':
