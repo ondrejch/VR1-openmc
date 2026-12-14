@@ -690,7 +690,9 @@ class AbsRod(LatticeUnitVR1):
         boundary_xy = openmc.model.RectangularPrism(width=lattice_wh, height=lattice_wh)
         surfaces['boundary_XY'] = boundary_xy
         lower_bound_abs  = openmc.ZPlane(z0=plane_zs['GRD.zd'] + self.rod_height)
-        lower_bound_head = openmc.ZPlane(z0=plane_zs['GRD.zd'] + self.rod_height + 0.3)  # check this value
+        # Rod head is 7.1 cm long: the Cd sheet starts 7.1 cm above the head end
+        # (Serpent C12-C-2023_1: R*.cd = R*.hd + 7.1, e.g. RIN.hd -7.5, RIN.cd -0.4)
+        lower_bound_head = openmc.ZPlane(z0=plane_zs['GRD.zd'] + self.rod_height + 7.1)
 
         """ Building Absorber Rod """
         cell_0Guidetube_1 = openmc.Cell(name='Guidetube1',fill=self.materials.air,    region= -surfaces['ABS.1'] & +surfaces['ABS.2'])
